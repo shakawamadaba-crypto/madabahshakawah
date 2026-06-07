@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة إدارة الطلبات والشكاوى</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #06121f;
+        --surface: #0b1f33;
+        --surface2: #12314d;
+        --surface3: #0f2a44;
+        --border: rgba(77, 166, 255, 0.22);
+        --accent: #1e90ff;
+        --accent2: #00bfff;
+        --text: #eaf4ff;
+        --muted: #9fc4e8;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Cairo", "Tajawal", sans-serif;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(30, 144, 255, 0.25),
+            transparent 35%
+          ),
+          linear-gradient(135deg, #06121f, #081b2d 60%, #0b1f33);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .container {
+        width: min(1450px, 96%);
+        margin: auto;
+        padding: 25px 0;
+      }
+
+      .header {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0b1f33, #12314d);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 30px;
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+        margin-bottom: 22px;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        left: -80px;
+        top: -80px;
+        width: 230px;
+        height: 230px;
+        background: rgba(34, 197, 94, 0.18);
+        border-radius: 50%;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .logo {
+        width: 88px;
+        height: 88px;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #1e90ff, #22c55e);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-weight: 900;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+      }
+
+      .logo .icon {
+        font-size: 28px;
+      }
+      .logo .txt {
+        font-size: 14px;
+      }
+
+      .title h1 {
+        font-size: 34px;
+        font-weight: 900;
+        margin-bottom: 6px;
+      }
+
+      .title p {
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+      }
+
+      .tab {
+        border: none;
+        cursor: pointer;
+        color: white;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--border);
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 15px;
+      }
+
+      .tab.active {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        box-shadow: 0 8px 20px rgba(30, 144, 255, 0.35);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .card {
+        background: rgba(11, 31, 51, 0.88);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .stat {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .stat-icon {
+        font-size: 34px;
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(30, 144, 255, 0.12);
+      }
+
+      .stat h3 {
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .stat .num {
+        font-size: 34px;
+        font-weight: 900;
+      }
+
+      .stat p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .section-title {
+        font-size: 22px;
+        font-weight: 900;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .directorate-box {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      select,
+      input,
+      button,
+      textarea {
+        font-family: inherit;
+      }
+
+      select,
+      input,
+      textarea {
+        background: #081b2d;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        outline: none;
+      }
+
+      select:focus,
+      input:focus,
+      textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.15);
+      }
+
+      .btn {
+        border: none;
+        cursor: pointer;
+        padding: 11px 18px;
+        border-radius: 14px;
+        color: white;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        font-weight: 800;
+      }
+
+      .btn.secondary {
+        background: #12314d;
+      }
+      .btn.success {
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+      }
+      .btn.warning {
+        background: linear-gradient(135deg, #d97706, #f59e0b);
+      }
+      .btn.danger {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+      }
+
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+
+      .filter-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+
+      .table-wrap {
+        overflow: auto;
+        border-radius: 22px;
+        border: 1px solid var(--border);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1100px;
+        background: #081b2d;
+      }
+
+      th,
+      td {
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid rgba(77, 166, 255, 0.14);
+        vertical-align: middle;
+      }
+
+      th {
+        background: #12314d;
+        color: white;
+        font-weight: 900;
+      }
+
+      tr:hover {
+        background: rgba(30, 144, 255, 0.08);
+      }
+
+      .status {
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 800;
+        display: inline-block;
+      }
+
+      .pending {
+        background: rgba(245, 158, 11, 0.14);
+        color: #fbbf24;
+      }
+      .sent {
+        background: rgba(34, 197, 94, 0.14);
+        color: #4ade80;
+      }
+      .deleted {
+        background: rgba(239, 68, 68, 0.14);
+        color: #f87171;
+      }
+
+      .actions {
+        display: flex;
+        gap: 7px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .whatsapp-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .empty {
+        padding: 28px;
+        text-align: center;
+        color: var(--muted);
+        border: 1px dashed var(--border);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .msg {
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 15px;
+        background: #081b2d;
+      }
+
+      .msg-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .msg-name {
+        font-weight: 900;
+        color: white;
+      }
+
+      .msg-time {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .msg-body {
+        color: #dbeafe;
+        margin: 10px 0;
+        line-height: 1.7;
+      }
+
+      .media {
+        margin-top: 10px;
+      }
+
+      .media img {
+        max-width: 260px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+      }
+
+      .media video {
+        max-width: 320px;
+        border-radius: 16px;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        width: min(650px, 95%);
+        background: #0b1f33;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
+      }
+
+      .modal-content h2 {
+        margin-bottom: 15px;
+      }
+
+      .close {
+        float: left;
+        background: var(--danger);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 7px 12px;
+        cursor: pointer;
+      }
+
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 28px 0 8px;
+      }
+
+      .footer strong {
+        color: white;
+      }
+
+      @media (max-width: 950px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .filters {
+          grid-template-columns: 1fr;
+        }
+        .title h1 {
+          font-size: 25px;
+        }
+        .brand {
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <div class="logo">
+            <div class="icon">⚜</div>
+            <div class="txt">البلدية</div>
+          </div>
+
+          <div class="title">
+            <h1>لوحة إدارة الطلبات والشكاوى</h1>
+            <p>بلدية ...</p>
+            <p>خدمتكم شرف لنا</p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" onclick="setFilter('all')">
+            <span id="tabAll">0</span> الكل
+          </button>
+          <button class="tab" onclick="setFilter('pending')">
+            <span id="tabPending">0</span> قيد الانتظار
+          </button>
+          <button class="tab" onclick="setFilter('sent')">
+            <span id="tabSent">0</span> تم الإرسال
+          </button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="card stat">
+          <div>
+            <h3>تم الإرسال</h3>
+            <div class="num" id="sentCount">0</div>
+            <p>طلب تم إرساله للمديريات</p>
+          </div>
+          <div class="stat-icon">✈</div>
+        </div>
+
+        <div class="card stat">
+          <div>
+            <h3>قيد الانتظار</h3>
+            <div class="num" id="pendingCount">0</div>
+            <p>طلب في انتظار الإرسال</p>
+          </div>
+          <div class="stat-icon">⏱</div>
+        </div>
+
+        <div class="card stat">
+          <div>
+            <h3>الكل</h3>
+            <div class="num" id="totalCount">0</div>
+            <p>إجمالي الطلبات المستلمة</p>
+          </div>
+          <div class="stat-icon">📄</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">🏢 إرسال طلب جديد إلى مديرية</h2>
+
+        <div class="directorate-box">
+          <select id="mainDirectorate">
+            <option value="مديرية الشؤون الصحية والبيئية">
+              مديرية الشؤون الصحية والبيئية
+            </option>
+            <option value="مديرية الاستثمار">مديرية الاستثمار</option>
+            <option value="مديرية الأشغال والخدمات الهندسية">
+              مديرية الأشغال والخدمات الهندسية
+            </option>
+            <option value="مديرية التخطيط والتنظيم">
+              مديرية التخطيط والتنظيم
+            </option>
+            <option value="مديرية الحركة والصيانة">
+              مديرية الحركة والصيانة
+            </option>
+            <option value="مديرية الخدمات الزراعية والحدائق والمنتزهات">
+              مديرية الخدمات الزراعية والحدائق والمنتزهات
+            </option>
+            <option value="مديرية رخص المهن">مديرية رخص المهن</option>
+            <option value="مديرية شؤون المناطق">مديرية شؤون المناطق</option>
+          </select>
+
+          <button class="btn" onclick="openDirectorate()">فتح مديرية</button>
+        </div>
+      </section>
+
+      <br />
+
+      <section class="card">
+        <h2 class="section-title">🔍 البحث والتصفية</h2>
+
+        <div class="filters">
+          <div>
+            <label>الاسم</label>
+            <input id="searchName" type="text" placeholder="ابحث بالاسم" />
+          </div>
+
+          <div>
+            <label>رقم الهاتف</label>
+            <input
+              id="searchPhone"
+              type="text"
+              placeholder="ابحث برقم الهاتف"
+            />
+          </div>
+
+          <div>
+            <label>رقم الطلب / الشكوى</label>
+            <input
+              id="searchCode"
+              type="text"
+              placeholder="ابحث برقم الطلب أو الملاحظات"
+            />
+          </div>
+
+          <div>
+            <label>من تاريخ</label>
+            <input id="fromDate" type="date" />
+          </div>
+
+          <div>
+            <label>إلى تاريخ</label>
+            <input id="toDate" type="date" />
+          </div>
+        </div>
+
+        <div class="filter-actions">
+          <button class="btn" onclick="applySearch()">بحث 🔎</button>
+          <button class="btn secondary" onclick="resetSearch()">
+            إعادة ضبط ↻
+          </button>
+        </div>
+      </section>
+
+      <br />
+
+      <section class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>الاسم</th>
+                <th>رقم الهاتف</th>
+                <th>الموضوع</th>
+                <th>التفاصيل</th>
+                <th>المديرية</th>
+                <th>تاريخ الاستلام</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="requestsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <br />
+
+      <section class="card">
+        <h2 class="section-title">📱 رسائل الواتساب الواردة</h2>
+        <div id="whatsappList" class="whatsapp-list">
+          <div class="empty">لا توجد رسائل واردة حالياً</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p><strong>نعمل من أجلكم ... من أجل مدينتنا أجمل</strong></p>
+        <p>جميع الحقوق محفوظة © 2025 بلدية ...</p>
+      </footer>
+    </div>
+
+    <div id="viewModal" class="modal">
+      <div class="modal-content">
+        <button class="close" onclick="closeModal()">إغلاق</button>
+        <h2>تفاصيل الطلب</h2>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = window.location.origin;
+
+      const directoratePages = {
+        "مديرية الاستثمار": "مديرية_الاستثمار.html",
+        "مديرية الأشغال والخدمات الهندسية":
+          "مديرية_الأشغال_والخدمات_الهندسية.html",
+        "مديرية التخطيط والتنظيم": "مديرية_التخطيط_والتنظيم.html",
+        "مديرية الحركة والصيانة": "مديرية_الحركة_والصيانة.html",
+        "مديرية الخدمات الزراعية والحدائق والمنتزهات":
+          "مديرية_الخدمات_الزراعية_والحدائق_والمنتزهات.html",
+        "مديرية الشؤون الصحية والبيئية": "مديرية_الشؤون_الصحية_والبيئية.html",
+        "مديرية رخص المهن": "مديرية_رخص_المهن.html",
+        "مديرية شؤون المناطق": "مديرية_شؤون_المناطق.html",
+      };
+
+      let currentFilter = "all";
+      let requests = JSON.parse(
+        localStorage.getItem("municipalityRequests"),
+      ) || [
+        {
+          id: "#125",
+          name: "خالد محمد",
+          phone: "0781122334",
+          subject: "استفسار",
+          details: "استفسار حول دوام الموظفين في العيد",
+          directorate: "خدمة المواطنين",
+          date: "2025/05/26 07:30 ص",
+          status: "sent",
+        },
+        {
+          id: "#126",
+          name: "سارة علي",
+          phone: "0799988776",
+          subject: "ترخيص محل",
+          details: "طلب ترخيص محل تجاري لبيع المواد الغذائية",
+          directorate: "رخص المهن",
+          date: "2025/05/26 08:45 ص",
+          status: "pending",
+        },
+        {
+          id: "#127",
+          name: "أحمد محمود",
+          phone: "0787654321",
+          subject: "نظافة عامة",
+          details: "الشارع بحاجة لتنظيف وتنظيف الحاويات",
+          directorate: "نظافة المدينة",
+          date: "2025/05/26 09:15 ص",
+          status: "pending",
+        },
+        {
+          id: "#128",
+          name: "محمد أحمد",
+          phone: "0791234567",
+          subject: "صيانة طريق",
+          details: "طلب صيانة طريق تضرر جزء من الطريق الرئيسي بحاجة إلى صيانة",
+          directorate: "صيانة الطرق",
+          date: "2025/05/26 10:30 ص",
+          status: "pending",
+        },
+      ];
+
+      let visibleRequests = [...requests];
+
+      function saveRequests() {
+        localStorage.setItem("municipalityRequests", JSON.stringify(requests));
+      }
+
+      function statusText(status) {
+        if (status === "sent") return "✅ تم الإرسال";
+        if (status === "deleted") return "🗑 محذوف";
+        return "⏱ قيد الانتظار";
+      }
+
+      function statusClass(status) {
+        if (status === "sent") return "sent";
+        if (status === "deleted") return "deleted";
+        return "pending";
+      }
+
+      function renderRequests() {
+        const tbody = document.getElementById("requestsTable");
+        tbody.innerHTML = "";
+
+        let data = visibleRequests.filter((r) => {
+          if (currentFilter === "all") return r.status !== "deleted";
+          return r.status === currentFilter;
+        });
+
+        if (data.length === 0) {
+          tbody.innerHTML = `
+      <tr>
+        <td colspan="9" style="padding:30px;color:#9fc4e8">لا توجد طلبات مطابقة</td>
+      </tr>
+    `;
+          updateCounters();
+          return;
+        }
+
+        data.forEach((req) => {
+          const tr = document.createElement("tr");
+
+          tr.innerHTML = `
+      <td>${req.id}</td>
+      <td>${req.name}</td>
+      <td>${req.phone}</td>
+      <td>${req.subject}</td>
+      <td>${req.details}</td>
+      <td>${req.directorate}</td>
+      <td>${req.date}</td>
+      <td><span class="status ${statusClass(req.status)}">${statusText(req.status)}</span></td>
+      <td>
+        <div class="actions">
+          <select id="dir-${req.id.replace("#", "")}">
+            <option value="">اختر المديرية</option>
+            ${Object.keys(directoratePages)
+              .map((d) => `<option value="${d}">${d}</option>`)
+              .join("")}
+          </select>
+          <button class="btn success" onclick="sendRequestToDirectorate('${req.id}')">إرسال</button>
+          <button class="btn secondary" onclick="viewRequest('${req.id}')">عرض 👁</button>
+        </div>
+      </td>
+    `;
+
+          tbody.appendChild(tr);
+        });
+
+        updateCounters();
+      }
+
+      function updateCounters() {
+        const total = requests.filter((r) => r.status !== "deleted").length;
+        const pending = requests.filter((r) => r.status === "pending").length;
+        const sent = requests.filter((r) => r.status === "sent").length;
+
+        document.getElementById("totalCount").textContent = total;
+        document.getElementById("pendingCount").textContent = pending;
+        document.getElementById("sentCount").textContent = sent;
+
+        document.getElementById("tabAll").textContent = total;
+        document.getElementById("tabPending").textContent = pending;
+        document.getElementById("tabSent").textContent = sent;
+      }
+
+      function setFilter(filter) {
+        currentFilter = filter;
+
+        document
+          .querySelectorAll(".tab")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        renderRequests();
+      }
+
+      function applySearch() {
+        const name = document.getElementById("searchName").value.trim();
+        const phone = document.getElementById("searchPhone").value.trim();
+        const code = document.getElementById("searchCode").value.trim();
+
+        visibleRequests = requests.filter((r) => {
+          return (
+            (!name || r.name.includes(name)) &&
+            (!phone || r.phone.includes(phone)) &&
+            (!code ||
+              r.id.includes(code) ||
+              r.details.includes(code) ||
+              r.subject.includes(code))
+          );
+        });
+
+        renderRequests();
+      }
+
+      function resetSearch() {
+        document.getElementById("searchName").value = "";
+        document.getElementById("searchPhone").value = "";
+        document.getElementById("searchCode").value = "";
+        document.getElementById("fromDate").value = "";
+        document.getElementById("toDate").value = "";
+
+        visibleRequests = [...requests];
+        renderRequests();
+      }
+
+      function viewRequest(id) {
+        const req = requests.find((r) => r.id === id);
+        if (!req) return;
+
+        document.getElementById("modalBody").innerHTML = `
+    <p><strong>رقم الطلب:</strong> ${req.id}</p>
+    <p><strong>الاسم:</strong> ${req.name}</p>
+    <p><strong>رقم الهاتف:</strong> ${req.phone}</p>
+    <p><strong>الموضوع:</strong> ${req.subject}</p>
+    <p><strong>التفاصيل:</strong> ${req.details}</p>
+    <p><strong>المديرية:</strong> ${req.directorate}</p>
+    <p><strong>تاريخ الاستلام:</strong> ${req.date}</p>
+    <p><strong>الحالة:</strong> ${statusText(req.status)}</p>
+  `;
+
+        document.getElementById("viewModal").classList.add("active");
+      }
+
+      function closeModal() {
+        document.getElementById("viewModal").classList.remove("active");
+      }
+
+      async function sendRequestToDirectorate(id) {
+        const cleanId = id.replace("#", "");
+        const select = document.getElementById(`dir-${cleanId}`);
+        const directorate = select.value;
+
+        if (!directorate) {
+          alert("اختر المديرية أولاً");
+          return;
+        }
+
+        const req = requests.find((r) => r.id === id);
+        if (!req) return;
+
+        const payload = {
+          ...req,
+          directorate,
+          source: "adminpage",
+        };
+
+        try {
+          await fetch(`${API_BASE}/send-to-directorate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+        } catch (e) {
+          console.log("Server route not available, saved locally only.");
+        }
+
+        req.directorate = directorate;
+        req.status = "sent";
+
+        saveRequests();
+        renderRequests();
+
+        alert("تم إرسال الطلب إلى: " + directorate);
+      }
+
+      function openDirectorate() {
+        const d = document.getElementById("mainDirectorate").value;
+        const page = directoratePages[d];
+
+        if (page) {
+          window.open(page, "_blank");
+        }
+      }
+
+      async function loadWhatsAppMessages() {
+        const box = document.getElementById("whatsappList");
+
+        try {
+          const res = await fetch(`${API_BASE}/messages`);
+          const messages = await res.json();
+
+          if (!Array.isArray(messages) || messages.length === 0) {
+            box.innerHTML = `<div class="empty">لا توجد رسائل واردة حالياً</div>`;
+            return;
+          }
+
+          box.innerHTML = "";
+
+          messages
+            .slice()
+            .reverse()
+            .forEach((msg) => {
+              const div = document.createElement("div");
+              div.className = "msg";
+
+              const senderName =
+                msg.name || msg.senderName || msg.from || "مرسل واتساب";
+              const phone = msg.number || msg.phone || "";
+              const body = msg.body || msg.message || "رسالة بدون نص";
+              const time =
+                msg.timestamp || msg.date || new Date().toLocaleString("ar-JO");
+
+              let mediaHTML = "";
+              if (msg.media) {
+                if (msg.type && msg.type.includes("video")) {
+                  mediaHTML = `<div class="media"><video controls src="${msg.media}"></video></div>`;
+                } else {
+                  mediaHTML = `<div class="media"><img src="${msg.media}" alt="WhatsApp Media"></div>`;
+                }
+              }
+
+              div.innerHTML = `
+        <div class="msg-top">
+          <div class="msg-name">👤 ${senderName}</div>
+          <div class="msg-time">${time}</div>
+        </div>
+
+        <div>📞 ${phone}</div>
+        <div class="msg-body">${body}</div>
+        ${mediaHTML}
+
+        <div class="actions">
+          <select id="wa-dir-${msg.id}">
+            <option value="">اختر المديرية</option>
+            ${Object.keys(directoratePages)
+              .map((d) => `<option value="${d}">${d}</option>`)
+              .join("")}
+          </select>
+          <button class="btn success" onclick='sendWhatsAppToDirectorate(${JSON.stringify(msg).replace(/'/g, "&#39;")})'>إرسال إلى المديرية</button>
+          <button class="btn secondary" onclick='convertWhatsAppToRequest(${JSON.stringify(msg).replace(/'/g, "&#39;")})'>تحويل إلى طلب</button>
+        </div>
+      `;
+
+              box.appendChild(div);
+            });
+        } catch (e) {
+          box.innerHTML = `<div class="empty">لا توجد رسائل واردة حالياً</div>`;
+        }
+      }
+
+      async function sendWhatsAppToDirectorate(msg) {
+        const select = document.getElementById(`wa-dir-${msg.id}`);
+        const directorate = select ? select.value : "";
+
+        if (!directorate) {
+          alert("اختر المديرية أولاً");
+          return;
+        }
+
+        const payload = {
+          id: msg.id || Date.now(),
+          name: msg.name || msg.senderName || "مرسل واتساب",
+          phone: msg.number || msg.phone || "",
+          body: msg.body || msg.message || "",
+          media: msg.media || "",
+          type: msg.type || "text",
+          directorate,
+          source: "whatsapp",
+        };
+
+        try {
+          await fetch(`${API_BASE}/send-to-directorate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+        } catch (e) {
+          console.log("Could not send to server.");
+        }
+
+        alert("تم إرسال رسالة الواتساب إلى: " + directorate);
+      }
+
+      function convertWhatsAppToRequest(msg) {
+        const newReq = {
+          id: "#" + Date.now().toString().slice(-5),
+          name: msg.name || msg.senderName || "مرسل واتساب",
+          phone: msg.number || msg.phone || "",
+          subject: "رسالة واتساب",
+          details: msg.body || msg.message || "رسالة واتساب بدون نص",
+          directorate: "غير محدد",
+          date: new Date().toLocaleString("ar-JO"),
+          status: "pending",
+        };
+
+        requests.unshift(newReq);
+        visibleRequests = [...requests];
+        saveRequests();
+        renderRequests();
+
+        alert("تم تحويل رسالة الواتساب إلى طلب جديد");
+      }
+
+      renderRequests();
+      loadWhatsAppMessages();
+
+      setInterval(loadWhatsAppMessages, 5000);
+    </script>
+  </body>
+</html>
+
