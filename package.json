@@ -1,0 +1,18 @@
+{
+  "name": "madaba-municipality-railway",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "postinstall": "node -e \"try{require('puppeteer');console.log('Puppeteer installed')}catch(e){console.log(e.message)}\""
+  },
+  "dependencies": {
+    "cors": "latest",
+    "express": "latest",
+    "mime-types": "latest",
+    "multer": "latest",
+    "puppeteer": "latest",
+    "qrcode-terminal": "latest",
+    "whatsapp-web.js": "latest"
+  }
+}
